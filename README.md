@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | **Autor/a** | _Nombre y apellidos_ |
-| **Web publicada** | _https://tuusuario.github.io/instalacion-conectada-tunombre/_ |
+| **Web publicada** | _https://tuusuario.github.io/instalacion-conectada-tunombre](https://github.com/KlaYmoreDry/digi-argia-gm/_ |
 | **Mis tecnologías (Sprint 4)** | _..._ |
 
 ## La nube en mi vida (Sprint 0)
