@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | **Autor/a** | _Nombre y apellidos_ |
-| **Web publicada** | _(https://github.com/KlaYmoreDry/digi-argia-gm/_ |
+| **Web publicada** | _https://github.com/KlaYmoreDry/digi-argia-gm/_ |
 | **Mis tecnologías (Sprint 4)** | _..._ |
 
 ## La nube en mi vida (Sprint 0)
