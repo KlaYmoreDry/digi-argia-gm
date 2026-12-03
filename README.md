@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| **Autor/a** | _Nombre y apellidos_ |
+| **Autor/a** | _Beatriz Pérez Florencio_ |
 | **Web publicada** | _https://github.com/KlaYmoreDry/digi-argia-gm/_ |
 | **Mis tecnologías (Sprint 4)** | _..._ |
 
