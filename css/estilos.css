@@ -1,0 +1,285 @@
+/* Estilos compartidos de ARGIA. */
+:root {
+  --azul: #0f172a;
+  --amarillo: #fbbf24;
+  --gris: #475569;
+  --fondo: #f8fafc;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--azul);
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.contenedor {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.cabecera {
+  background: var(--azul);
+  color: white;
+  position: relative;
+  z-index: 20;
+}
+
+.barra-cabecera {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.marca {
+  color: white;
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.marca span {
+  color: var(--amarillo);
+}
+
+.boton-menu {
+  display: none;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  font-size: 1.5rem;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 10px 9px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+
+.menu a:hover,
+.menu a.activo {
+  color: white;
+  background: #1e293b;
+}
+
+.contenido {
+  min-height: calc(100vh - 150px);
+  padding: 48px 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 44px;
+}
+
+.texto-superior {
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 8px 0 16px;
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin-top: 0;
+}
+
+.hero p,
+.intro {
+  color: var(--gris);
+  font-size: 1.08rem;
+}
+
+.panel-destacado {
+  background: var(--azul);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  border-left: 6px solid var(--amarillo);
+}
+
+.panel-destacado strong {
+  color: var(--amarillo);
+  display: block;
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.rejilla-servicios,
+.rejilla-clientes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.tarjeta,
+.tarjeta-cliente {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.tarjeta-cliente h3 {
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+}
+
+.tarjeta-cliente p {
+  color: var(--gris);
+  margin: 5px 0;
+  font-size: 0.92rem;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #075985;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.etiqueta.piloto {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+th, td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--azul);
+  color: white;
+}
+
+.esquema-nube {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.esquema-nube div {
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  background: white;
+  font-weight: 700;
+}
+
+.esquema-nube div:nth-child(2) {
+  border-color: var(--amarillo);
+  background: #fffbeb;
+}
+
+.lista-beneficios {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.lista-beneficios ul {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 36px;
+  border: 1px solid #e2e8f0;
+}
+
+.pie {
+  background: var(--azul);
+  color: #94a3b8;
+  text-align: center;
+  font-size: 0.78rem;
+  padding: 20px 16px;
+}
+
+@media (max-width: 800px) {
+  .boton-menu {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 16px;
+    right: 16px;
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+  }
+
+  .menu.abierto {
+    display: block;
+  }
+
+  .menu a {
+    padding: 12px;
+  }
+
+  .hero,
+  .rejilla-servicios,
+  .rejilla-clientes,
+  .esquema-nube,
+  .lista-beneficios {
+    grid-template-columns: 1fr;
+  }
+
+  .contenido {
+    padding: 32px 0;
+  }
+}

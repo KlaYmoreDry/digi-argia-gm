@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | **Autor/a** | _Beatriz Pérez Florencio_ |
-| **Web publicada** | _https://github.com/KlaYmoreDry/digi-argia-gm/_ |
+| **Web publicada** | https://klaymoredry.github.io/digi-argia-gm/ |
 | **Mis tecnologías (Sprint 4)** | _..._ |
 
 ## La nube en mi vida (Sprint 0)
@@ -15,8 +15,8 @@
 | | |
 
 ## Qué tiene mi web
-- [ ] Portada y clientes
-- [ ] La nube en ARGIA
+- [x] Portada y clientes
+- [x] La nube en ARGIA
 - [ ] Partes de intervención (formulario + QR + tabla)
 - [ ] Instalación conectada (gráficos del analizador + análisis de la avería y de la factura)
 - [ ] Tecnologías habilitadoras

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La nube en ARGIA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor barra-cabecera">
+      <a href="index.html" class="marca">ARGIA <span>Instalación Conectada</span></a>
+      <button id="boton-menu" class="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav aria-label="Menú principal"><ul id="menu-principal" class="menu">
+        <li><a href="index.html">Inicio</a></li><li><a class="activo" href="nube.html">La nube</a></li>
+        <li><a href="partes.html">Partes</a></li><li><a href="instalacion.html">Instalación conectada</a></li>
+        <li><a href="tecnologias.html">Tecnologías</a></li><li><a href="propuesta.html">Propuesta</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <main class="contenido contenedor">
+    <p class="texto-superior">Conceptos cloud</p>
+    <h1>La nube en ARGIA</h1>
+    <p class="intro">La nube guarda, procesa y sirve información mediante servicios de Internet. En ARGIA se parece a la red eléctrica: no hace falta tener un servidor propio en cada taller; usamos servicios de varios proveedores y pagamos según sus condiciones.</p>
+
+    <div class="esquema-nube" aria-label="Esquema sencillo de la nube">
+      <div>Cuadros y sensores en el cliente</div>
+      <div>Internet y plataforma cloud</div>
+      <div>Técnicos y oficina desde cualquier sitio</div>
+    </div>
+
+    <section>
+      <h2>IaaS, PaaS y SaaS</h2>
+      <div class="rejilla-servicios">
+        <article class="tarjeta"><h3>IaaS · Infraestructura</h3><p>Como alquilar la acometida y el cuadro. Proporciona servidores o almacenamiento; ARGIA instala y configura todo lo demás.</p><p><strong>Ejemplo propio:</strong> alquilar una máquina virtual para guardar las lecturas.</p></article>
+        <article class="tarjeta"><h3>PaaS · Plataforma</h3><p>Como recibir la instalación hecha con enchufes listos. ARGIA sube su código y la plataforma ejecuta la web.</p><p><strong>Ejemplo propio:</strong> GitHub Pages publica el sitio sin administrar servidores.</p></article>
+        <article class="tarjeta"><h3>SaaS · Software</h3><p>Como encender la luz con el interruptor: usamos una aplicación completa a través del navegador.</p><p><strong>Ejemplo propio:</strong> Google Forms recoge los partes de intervención.</p></article>
+      </div>
+    </section>
+
+    <section style="margin-top:44px">
+      <h2>Servicios usados en el proyecto</h2>
+      <div class="tabla-contenedor">
+        <table>
+          <thead><tr><th>Servicio</th><th>Para qué lo usamos</th><th>Modelo</th><th>Precio</th><th>Qué pasa si falla</th></tr></thead>
+          <tbody>
+            <tr><td>GitHub</td><td>Guardar el código, el historial y colaborar</td><td>PaaS / SaaS</td><td>Plan gratuito para este proyecto</td><td>No podemos subir cambios ni consultar el repositorio desde GitHub.</td></tr>
+            <tr><td>GitHub Pages</td><td>Publicar la web sin servidor propio</td><td>PaaS</td><td>Gratis para páginas públicas</td><td>La web publicada deja de estar disponible, aunque los archivos siguen en el repositorio.</td></tr>
+            <tr><td>Codespaces</td><td>Programar la web en un entorno conectado</td><td>PaaS</td><td>Cuotas gratuitas o de pago según el uso</td><td>No podemos editar cómodamente en ese entorno; podemos usar otro editor local.</td></tr>
+            <tr><td>GitHub Copilot</td><td>Ayudar a escribir y explicar el código</td><td>SaaS</td><td>Pago o plan educativo, según la cuenta</td><td>La web puede seguir desarrollándose sin asistente, pero habrá menos ayuda.</td></tr>
+            <tr><td>Google Forms</td><td>Rellenar los partes digitales de intervención</td><td>SaaS</td><td>Gratis con una cuenta de Google</td><td>Los técnicos no podrán enviar nuevas respuestas en línea.</td></tr>
+            <tr><td>Google Sheets</td><td>Recoger y organizar las respuestas de los partes</td><td>SaaS</td><td>Gratis con una cuenta de Google</td><td>La hoja deja de actualizarse y la tabla pública perdería datos nuevos.</td></tr>
+            <tr><td>Plataforma del analizador de redes</td><td>Recibir y consultar lecturas de cuadros y sensores</td><td>SaaS</td><td>Depende del proveedor y la instalación</td><td>Se interrumpiría la monitorización y podría perderse tiempo real hasta recuperar el servicio.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin-top:44px">
+      <h2>Ventajas e inconvenientes para ARGIA</h2>
+      <div class="lista-beneficios">
+        <ul><li>Acceso a partes y datos desde cualquier sitio.</li><li>No hace falta comprar y mantener servidores propios.</li><li>Copias y actualizaciones centralizadas.</li></ul>
+        <ul><li>Dependencia de Internet en taller y oficina.</li><li>Dependencia del proveedor y de sus cambios.</li><li>Los datos quedan fuera de la empresa y requieren controles de privacidad.</li></ul>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">ARGIA Instalaciones Eléctricas S.L. · Empresa ficticia con fines educativos</footer>
+  <script src="js/menu.js"></script>
+</body>
+</html>

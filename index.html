@@ -3,33 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Instalación Conectada de Beatriz Pérez</title>
-  <!-- Tailwind CSS (estilos) desde la nube (CDN) -->
+  <title>ARGIA · Instalación Conectada</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-
-  <!-- CABECERA Y MENÚ (Sprint 1: añadid aquí los enlaces a vuestras páginas) -->
-  <header class="bg-slate-900 text-white">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="index.html" class="font-bold text-lg">ARGIA <span class="text-amber-400">Instalación Conectada</span></a>
-      <nav class="text-sm text-slate-300">Menú en construcción</nav>
+<body>
+  <header class="cabecera">
+    <div class="contenedor barra-cabecera">
+      <a href="index.html" class="marca">ARGIA <span>Instalación Conectada</span></a>
+      <button id="boton-menu" class="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav aria-label="Menú principal">
+        <ul id="menu-principal" class="menu">
+          <li><a class="activo" href="index.html">Inicio</a></li>
+          <li><a href="nube.html">La nube</a></li>
+          <li><a href="partes.html">Partes</a></li>
+          <li><a href="instalacion.html">Instalación conectada</a></li>
+          <li><a href="tecnologias.html">Tecnologías</a></li>
+          <li><a href="propuesta.html">Propuesta</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
-
-  <!-- CONTENIDO PROVISIONAL (Sprint 1: sustituidlo por vuestra portada) -->
-  <main class="flex-1 max-w-5xl mx-auto px-4 py-16">
-    <p class="uppercase tracking-widest text-sm text-slate-500">Instalaciones eléctricas desde 2001</p>
-    <h1 class="text-4xl font-bold mt-2">Bienvenido a la instalación conectada de ARGIA</h1>
-    <p class="mt-4 text-lg text-slate-600 max-w-2xl">
-      Esta web mostrará cómo la nube y las tecnologías digitales ayudan a una empresa instaladora:
-      partes de intervención digitales, cuadros eléctricos conectados y propuestas de mejora.
-    </p>
-    <p class="mt-8 text-xs text-slate-400">Página provisional de la plantilla de clase.</p>
+  <main class="contenido contenedor">
+    <section class="hero">
+      <div>
+        <p class="texto-superior">Instalaciones eléctricas desde 2001</p>
+        <h1>Electricidad con información conectada</h1>
+        <p>ARGIA es una empresa instaladora y mantenedora eléctrica de Bizkaia. Instalamos, mantenemos y digitalizamos cuadros eléctricos para prevenir averías y mejorar el consumo.</p>
+      </div>
+      <aside class="panel-destacado">
+        <strong>Mantenimiento conectado</strong>
+        Medimos tensión, corriente, potencia y temperatura para detectar problemas antes de que aparezca una avería.
+      </aside>
+    </section>
+    <section>
+      <h2>Qué hacemos</h2>
+      <div class="rejilla-servicios">
+        <article class="tarjeta"><h3>Instalaciones</h3><p>Viviendas, comercios, naves industriales y comunidades.</p></article>
+        <article class="tarjeta"><h3>Mantenimiento</h3><p>Revisión de cuadros, protecciones, borneado y reparación de averías.</p></article>
+        <article class="tarjeta"><h3>Servicio conectado</h3><p>Datos del analizador de redes para anticipar mantenimiento y controlar el consumo.</p></article>
+      </div>
+    </section>
+    <section style="margin-top:44px">
+      <h2>Nuestros clientes</h2>
+      <div id="lista-clientes" class="rejilla-clientes">
+        <p>Cargando clientes...</p>
+      </div>
+    </section>
   </main>
-
-  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6">
+  <footer class="pie">
     ARGIA Instalaciones Eléctricas S.L. · Empresa ficticia con fines educativos
   </footer>
+  <script>
+    // Lee el CSV sin cambiarlo y crea una tarjeta por cliente.
+    Papa.parse("datos/clientes.csv", {
+      download: true,
+      header: true,
+      complete: function(resultado) {
+        const contenedor = document.querySelector("#lista-clientes");
+        contenedor.innerHTML = "";
+        resultado.data.forEach(function(cliente) {
+          if (!cliente.cliente) return;
+          const tarjeta = document.createElement("article");
+          tarjeta.className = "tarjeta-cliente";
+          const piloto = cliente.servicio_monitorizacion && cliente.servicio_monitorizacion.includes("Sí");
+          tarjeta.innerHTML =
+            "<h3>" + cliente.cliente + "</h3>" +
+            "<p><strong>Tipo:</strong> " + cliente.tipo + "</p>" +
+            "<p><strong>Municipio:</strong> " + cliente.municipio + "</p>" +
+            "<p><strong>Potencia contratada:</strong> " + cliente.potencia_contratada_kw + " kW</p>" +
+            "<span class=\"etiqueta " + (piloto ? "piloto" : "") + "\">" +
+            (piloto ? "Monitorización piloto" : "Sin monitorización") + "</span>";
+          contenedor.appendChild(tarjeta);
+        });
+      },
+      error: function() {
+        document.querySelector("#lista-clientes").innerHTML =
+          "<p>No se han podido cargar los clientes.</p>";
+      }
+    });
+  </script>
+  <script src="js/menu.js"></script>
 </body>
 </html>
